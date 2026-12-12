@@ -49,14 +49,13 @@ h2 {border-bottom: 1px solid #E5E5E5; padding-bottom: .4rem; margin-top: 2.5rem 
 """)
 
 authors = [
-    ("Han Nguyen", 1, True), ("Anushree Bhure", 1, True), ("Deepanjali Thota", 1, True),
-    ("Kumar Satvik Chaudhary", 1, True), ("Varshan Reddy Mallipeddi", 1, True),
-    ("Manan Choudhary", 1, True),
-    ("Muhammad Ali Khan", 2, False), ("Kaneez Zahra Rubab Khakwani", 2, False),
-    ("Mohamad Bassam Sonbol", 2, False), ("Irbaz Bin Riaz", 2, False),
-    ("Vivek Gupta", 1, False),
+    ("Han Nguyen", 1, "*"), ("Anushree Bhure", 1, "*"), ("Deepanjali Thota", 1, "*"),
+    ("Manan Roy Choudhury", 1, "*"),
+    ("Kumar Satvik Chaudhary", 1, "†"), ("Varshan Reddy Mallipeddi", 1, "†"),
+    ("Muhammad Ali Khan", 2, ""), ("Mohamad Bassam Sonbol", 2, ""), ("Irbaz Bin Riaz", 2, ""),
+    ("Vivek Gupta", 1, ""),
 ]
-authors_html = ", ".join(f"{n}<sup>{a}{',*' if eq else ''}</sup>" for n, a, eq in authors)
+authors_html = ", ".join(f"{n}<sup>{a}{',' + m if m else ''}</sup>" for n, a, m in authors)
 
 
 def link(label, url):
@@ -72,7 +71,7 @@ html(f"""
 <div class="title">Hoofbeats Oncology: Evidence-Checked Decision Support for Hereditary Cancer Referral</div>
 <p class="authors">{authors_html}</p>
 <p class="affil"><sup>1</sup>Arizona State University &nbsp;&nbsp; <sup>2</sup>Mayo Clinic</p>
-<p class="affil"><sup>*</sup>Equal contribution</p>
+<p class="affil"><sup>*</sup>Equal contribution (first authors) &nbsp;&nbsp; <sup>†</sup>Equal contribution (second authors)</p>
 <div class="links">{links_html}</div>
 </div>
 """)
