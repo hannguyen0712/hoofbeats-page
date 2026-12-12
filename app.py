@@ -4,10 +4,9 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-PAPER_URL = ""
-VIDEO_URL = ""
-CODE_URL = ""
-DEMO_URL = ""
+VIDEO_URL = "https://www.youtube.com/watch?v=v24xGZNWZvI"
+CODE_URL = "https://github.com/hannguyen0712/hoofbeats-oncology"
+DEMO_URL = "https://hoofbeats-oncology.streamlit.app/"
 
 ASSETS = Path(__file__).parent / "assets"
 DARK = "#111111"
@@ -50,11 +49,14 @@ h2 {border-bottom: 1px solid #E5E5E5; padding-bottom: .4rem; margin-top: 2.5rem 
 """)
 
 authors = [
-    ("Han Nguyen", True), ("Anushree Bhure", True), ("Deepanjali Thota", True),
-    ("Kumar Satvik Chaudhary", True), ("Varshan Reddy Mallipeddi", True),
-    ("Manan Choudhary", True), ("Vivek Gupta", False),
+    ("Han Nguyen", 1, True), ("Anushree Bhure", 1, True), ("Deepanjali Thota", 1, True),
+    ("Kumar Satvik Chaudhary", 1, True), ("Varshan Reddy Mallipeddi", 1, True),
+    ("Manan Choudhary", 1, True),
+    ("Muhammad Ali Khan", 2, False), ("Kaneez Zahra Rubab Khakwani", 2, False),
+    ("Mohamad Bassam Sonbol", 2, False), ("Irbaz Bin Riaz", 2, False),
+    ("Vivek Gupta", 1, False),
 ]
-authors_html = ", ".join(f"{n}{'<sup>*</sup>' if eq else ''}" for n, eq in authors)
+authors_html = ", ".join(f"{n}<sup>{a}{',*' if eq else ''}</sup>" for n, a, eq in authors)
 
 
 def link(label, url):
@@ -62,14 +64,14 @@ def link(label, url):
 
 
 links_html = "".join(link(l, u) for l, u in [
-    ("Paper", PAPER_URL), ("Video", VIDEO_URL), ("Code", CODE_URL), ("Demo", DEMO_URL),
+    ("Video", VIDEO_URL), ("Code", CODE_URL), ("Demo", DEMO_URL),
 ])
 
 html(f"""
 <div class="head">
 <div class="title">Hoofbeats Oncology: Evidence-Checked Decision Support for Hereditary Cancer Referral</div>
 <p class="authors">{authors_html}</p>
-<p class="affil">Arizona State University</p>
+<p class="affil"><sup>1</sup>Arizona State University &nbsp;&nbsp; <sup>2</sup>Mayo Clinic</p>
 <p class="affil"><sup>*</sup>Equal contribution</p>
 <div class="links">{links_html}</div>
 </div>
@@ -116,6 +118,9 @@ st.markdown(
     "Hoofbeats Oncology therefore makes referral its main output, names the published criterion behind it, and "
     "uses the ranked differential to explain that decision and choose the genes to test."
 )
+
+st.header("Demo Video", anchor="video")
+st.video("https://www.youtube.com/watch?v=v24xGZNWZvI")
 
 st.header("System", anchor="system")
 st.graphviz_chart("""
