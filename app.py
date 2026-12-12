@@ -4,7 +4,6 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-# fill these in before publishing
 PAPER_URL = ""
 VIDEO_URL = ""
 CODE_URL = ""
@@ -323,26 +322,7 @@ with tab4:
     }), hide_index=True)
     st.caption("Model-written sentences for the top two candidates, labelled blind to the checks.")
 
-st.header("Limitations", anchor="limitations")
-st.markdown(
-    "Published reports favor documented and unusual cases, and their title labels leave germline status uncertain "
-    "in the comparison group. The test set holds only four hereditary breast and ovarian cancer reports and one "
-    "Li-Fraumeni report, so Li-Fraumeni ranking is evaluated in the TP53 cohort. The family rules approximate "
-    "selected guidelines, and the estimated yield has yet to be calibrated on clinic patients. Referral agreement, "
-    "usability and the effect of test suggestions on decisions remain unmeasured. This is a research prototype and "
-    "requires clinical validation before any use in patient care."
-)
 
-st.header("Citation", anchor="citation")
-st.code(
-    """@misc{nguyen2026hoofbeats,
-  title  = {Hoofbeats Oncology: Evidence-Checked Decision Support for Hereditary Cancer Referral},
-  author = {Nguyen, Han and Bhure, Anushree and Thota, Deepanjali and Chaudhary, Kumar Satvik and
-            Mallipeddi, Varshan Reddy and Choudhary, Manan and Gupta, Vivek},
-  year   = {2026},
-  note   = {Arizona State University}
-}""",
-    language="bibtex",
-)
+
 
 html('<div class="foot">Arizona State University. Code released under GPLv3.</div>')
